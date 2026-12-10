@@ -42,6 +42,23 @@ def confirmed_course_credit(name, term):
     return CONFIRMED_COURSE_CREDITS[key]
 
 
+PREVIOUS_YEAR_AVERAGE_CELLS = {
+    '二年級': 'M8',
+    '三年級': 'M9',
+    '四年級': 'M10',
+    '五年級': 'M11',
+    '六年級': 'M12',
+    '七年級': 'M13',
+}
+
+
+def previous_year_average_cell(year):
+    """Map current grade to the template cell holding the previous academic year's average."""
+    if year not in PREVIOUS_YEAR_AVERAGE_CELLS:
+        raise KeyError('no confirmed previous-year average cell for this grade')
+    return PREVIOUS_YEAR_AVERAGE_CELLS[year]
+
+
 def number(value, label):
     if value is None or isinstance(value, bool):
         raise ValueError(f'{label}: missing or invalid number')
