@@ -26,6 +26,22 @@ def unique_mapping(rows):
     return result
 
 
+CONFIRMED_COURSE_CREDITS = {
+    ('心理實驗法', '上'): Decimal('3'),
+    ('心理實驗法', '下'): Decimal('3'),
+    ('心理實驗法實驗', '上'): Decimal('1'),
+    ('心理實驗法實驗', '下'): Decimal('1'),
+}
+
+
+def confirmed_course_credit(name, term):
+    """Return only user-confirmed fixed credits; unknown courses must not be guessed."""
+    key = course_key(name, term)
+    if key not in CONFIRMED_COURSE_CREDITS:
+        raise KeyError('course credit is not in confirmed fixed-credit policy')
+    return CONFIRMED_COURSE_CREDITS[key]
+
+
 def number(value, label):
     if value is None or isinstance(value, bool):
         raise ValueError(f'{label}: missing or invalid number')
