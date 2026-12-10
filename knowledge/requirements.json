@@ -214,5 +214,13 @@
     "source": "explicit-user-correction",
     "date": "2026-12-10",
     "acceptance": "心理實驗法上、下各3學分；心理實驗法實驗上、下各1學分。計算不得沿用範本中的錯誤學分；正式範本原檔不因規則更新而被靜默改寫，衍生成品僅依使用者明確授權更正。"
+  },
+  {
+    "id": "REQ-028",
+    "status": "confirmed",
+    "scope": "n2-grade-dependent-formula",
+    "source": "explicit-user-correction",
+    "date": "2026-12-10",
+    "acceptance": "Excel N2 的前一學年平均依目前年級抓取：二年級M8、三年級M9、四年級M10、五年級M11、六年級M12、七年級M13，再與對應學制/組別歷年必修平均各占50%；大學部一年級不在預期申請對象，未確認年級不得猜測。"
   }
 ]
