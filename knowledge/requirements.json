@@ -206,5 +206,13 @@
     "source": "explicit-user-correction",
     "date": "2026-12-10",
     "acceptance": "Excel 正式範本改以「更正範本_1141105已填入資料-NEW!!獎學金平均計算模板1141104-2 - 複製.xlsx」為唯一現行基準；舊同系列誤植版不得沿用；每次仍須從私人範本資料夾重新取得原檔並保持格式與公式不變"
+  },
+  {
+    "id": "REQ-027",
+    "status": "confirmed",
+    "scope": "course-credit-policy",
+    "source": "explicit-user-correction",
+    "date": "2026-12-10",
+    "acceptance": "心理實驗法上、下各3學分；心理實驗法實驗上、下各1學分。計算不得沿用範本中的錯誤學分；正式範本原檔不因規則更新而被靜默改寫，衍生成品僅依使用者明確授權更正。"
   }
 ]
