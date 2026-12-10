@@ -1,6 +1,6 @@
 import copy
 import unittest
-from scholarship.core import score, validate_rank, discrepancies
+from scholarship.core import score, validate_rank, discrepancies, confirmed_course_credit
 
 
 def row(key, credit, grade):
@@ -12,6 +12,14 @@ class ScoringTests(unittest.TestCase):
     def setUp(self):
         self.document = {'rules': {'id': 'synthetic-policy', 'status': 'confirmed'},
                          'courses': [row('a', 3, 80), row('b', 2, 0)]}
+
+    def test_confirmed_psychology_experiment_course_credits(self):
+        self.assertEqual(str(confirmed_course_credit('心理實驗法', '上')), '3')
+        self.assertEqual(str(confirmed_course_credit('心理實驗法', '下')), '3')
+        self.assertEqual(str(confirmed_course_credit('心理實驗法實驗', '上')), '1')
+        self.assertEqual(str(confirmed_course_credit('心理實驗法實驗', '下')), '1')
+        with self.assertRaises(KeyError):
+            confirmed_course_credit('其他課程', '上')
 
     def test_zero_counts_in_denominator(self):
         self.assertEqual(score(self.document)['average'], '48')
