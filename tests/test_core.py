@@ -1,6 +1,6 @@
 import copy
 import unittest
-from scholarship.core import score, validate_rank, discrepancies, confirmed_course_credit
+from scholarship.core import score, validate_rank, discrepancies, confirmed_course_credit, previous_year_average_cell
 
 
 def row(key, credit, grade):
@@ -20,6 +20,21 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(str(confirmed_course_credit('心理實驗法實驗', '下')), '1')
         with self.assertRaises(KeyError):
             confirmed_course_credit('其他課程', '上')
+
+    def test_previous_year_average_cell_mapping(self):
+        expected = {
+            '二年級': 'M8',
+            '三年級': 'M9',
+            '四年級': 'M10',
+            '五年級': 'M11',
+            '六年級': 'M12',
+            '七年級': 'M13',
+        }
+        for year, cell in expected.items():
+            with self.subTest(year=year):
+                self.assertEqual(previous_year_average_cell(year), cell)
+        with self.assertRaises(KeyError):
+            previous_year_average_cell('一年級')
 
     def test_zero_counts_in_denominator(self):
         self.assertEqual(score(self.document)['average'], '48')
