@@ -198,5 +198,13 @@
     "source": "explicit-user-correction",
     "date": "2026-11-12",
     "acceptance": "各獎學金原表內依申請資料明確編號按數值排序，保留原編號及跳號；確認空白者排最後且不擅補編，未辨識不得冒充空白，重號及空白維持來源穩定次序並記錄疑義"
+  },
+  {
+    "id": "REQ-026",
+    "status": "confirmed",
+    "scope": "corrected-excel-template-authority",
+    "source": "explicit-user-correction",
+    "date": "2026-12-10",
+    "acceptance": "Excel 正式範本改以「更正範本_1141105已填入資料-NEW!!獎學金平均計算模板1141104-2 - 複製.xlsx」為唯一現行基準；舊同系列誤植版不得沿用；每次仍須從私人範本資料夾重新取得原檔並保持格式與公式不變"
   }
 ]
